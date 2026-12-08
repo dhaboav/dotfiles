@@ -1,36 +1,43 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[ 󰕈 ](fg:#FFFFFF bg:#585B70)\
+[ 󰕈 ](fg:#FFFFFF bg:#404040)\
 $directory\
-[](fg:#585B70 bg:#313244)\
+[](fg:#404040 bg:#333333)\
 $git_branch\
 $git_status\
-[](fg:#313244 bg:#45475A)\
+[](fg:#333333 bg:#262626)\
+$python\
+[](fg:#262626 bg:#1A1A1A)\
 $time\
-[](fg:#45475A)\
-\n$character
+[](fg:#1A1A1A)\
+\n$character\
 """
 
 [directory]
-style             = 'fg:#E6E9F0 bg:#585B70'
+style             = 'fg:#FFFFFF bg:#404040'
 format            = '[ $path ]($style)'
 truncation_length = 2
 truncation_symbol = '…/'
 
 [git_branch]
 symbol = ''
-style  = 'fg:#89B4FA bg:#313244'
+style  = 'fg:#D9D9D9 bg:#333333'
 format = '[ $symbol $branch(:$remote_branch) ]($style)'
 
 [git_status]
-style  = 'fg:#F38BA8 bg:#313244'
+style  = 'fg:#F38BA8 bg:#333333'
 format = '[$all_status$ahead_behind]($style)'
+
+[python]
+symbol = ''
+style  = 'fg:#BFBFBF bg:#262626'
+format = '[ $symbol $virtualenv ]($style)'
 
 [time]
 disabled    = false
 time_format = '%I:%M %p'
-style       = 'fg:#94E2D5 bg:#45475A'
+style       = 'fg:#BFBFBF bg:#1A1A1A'
 format      = '[ 󱑍 $time ]($style )'
 
 [character]
